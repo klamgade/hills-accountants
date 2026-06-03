@@ -4,24 +4,99 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #1A1A2E;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Scroll-triggered animation base states */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.reveal-left {
+  transform: translateX(-28px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(28px);
+}
+
+.reveal.reveal-scale {
+  transform: scale(0.95);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Staggered children delays */
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Animation delays for floating badges */
+.animation-delay-1200 { animation-delay: 1.2s; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #0F2B5B; border-radius: 3px; }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Section utilities */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-balance { overflow-wrap: break-word; }
+
+  .section-pad {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  .container-max {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gradient-navy {
+    background: linear-gradient(135deg, #0F2B5B 0%, #091A3D 100%);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, #C8973A 0%, #E6BE55 100%);
+  }
+
+  .hero-tradie {
+    background: linear-gradient(135deg, #0C2350 0%, #0F2B5B 60%, #7D5D22 100%);
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #C8973A, #E6BE55);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .btn-primary {
+    @apply bg-gold-500 hover:bg-gold-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 hover:shadow-lg inline-flex items-center gap-2;
+  }
+
+  .btn-outline {
+    @apply border-2 border-white text-white hover:bg-white hover:text-navy-500 font-semibold px-6 py-3 rounded-xl transition-all duration-200 inline-flex items-center gap-2;
+  }
+
+  .btn-outline-navy {
+    @apply border-2 border-navy-500 text-navy-500 hover:bg-navy-500 hover:text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 inline-flex items-center gap-2;
   }
 }
